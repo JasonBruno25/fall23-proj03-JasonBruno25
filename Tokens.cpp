@@ -85,6 +85,15 @@ bool isLabelDefinition(const std::string& token)
 	}
 
 	// no other error checkings is necessary
+	// doesn't say that in the tests
+	// have to check all characters and values
+	for (char c : token.substr(0, token.length() - 1)) 
+	{
+		if (!isalnum(c)) 
+		{
+			return false;
+		}
+	}
 
 	return true; // this could probably be a single line command
 }
