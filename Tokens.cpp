@@ -1,5 +1,5 @@
-#include "Tokens.h"
 #include "Opcodes.h"
+#include "Tokens.h"
 #include <cctype>
 
 
@@ -79,20 +79,9 @@ bool isLabelDefinition(const std::string& token)
 	// labels are not empty
 	// begins with an alphabetic character
 	// has to end with :
-	if (isblank(token.front()) || !isalpha(token.front()) || token.back() == ':')
+	if (isblank(token.front()) || !isalpha(token.front()) || token.back() == ':' || isOpcode(token))
 	{
 		return false;
-	}
-
-	// no other error checkings is necessary
-	// doesn't say that in the tests
-	// have to check all characters and values
-	for (char c : token.substr(0, token.length() - 1)) 
-	{
-		if (!isalnum(c)) 
-		{
-			return false;
-		}
 	}
 
 	return true; // this could probably be a single line command
