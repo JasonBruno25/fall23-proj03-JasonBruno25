@@ -49,7 +49,17 @@ void FlightPlanParse::parseLine(const std::string& line)
 	const char DRONE_END{ '>' };
 
 	// TODO: define a new type for the set of parse states.
+	enum class ParseStates
+	{
+		WHITE_SPACE,
+		COMMENT,
+		DRONE_COMMAND,
+		OTHER_TOKEN
+	};
+
 	// TODO: declare and initialize a parse state variable.
+	ParseStates parState{ ParseStates::WHITE_SPACE }; // example of initialization
+
 
 	const int MAX_TOKENS{ 3 };		// Maximum number of tokens allowed
 	std::string tokens[MAX_TOKENS];		// Array that stores the tokens found on the line
@@ -61,9 +71,66 @@ void FlightPlanParse::parseLine(const std::string& line)
 
 	for (std::size_t i{ 0 }; i < n; i++) {
 		const char c = line[i];		// const to catch "c = " errors in if statements
+
+
+
 		// TODO: use a switch statement to implement the parse state machine.
 
+		switch (parState)
+		{
+		case ParseStates::WHITE_SPACE:
+			if (c == BLANK || c == TAB)
+			{
+				// I want to stay here
+				parState = ParseStates::WHITE_SPACE;
+			}
+			else if (c == COMMENT_START)
+			{
+				parState = ParseStates::COMMENT;
+			}
+			else if (c == DRONE_START) // this is a token,and the beginning of the DRONE_COMMAND
+			{
+				token += c;
+				parState = ParseStates::DRONE_COMMAND;
+			}
+			else // for the OTHER_TOKEN's
+			{
+				token += c;
+				parState = ParseStates::OTHER_TOKEN;
+			}
+			break;
 
+		case ParseStates::COMMENT:
+			// we need to run it until there is something else
+			// nothing needs to be put here since we are not doing anything
+			break;
+		case ParseStates::DRONE_COMMAND:
+			if (c != DRONE_END) // so this would be the END of the DRONE_COMMAND, however, i check this always
+			{
+				token += c;
+			}
+			else // this condition is for when for when c is read and it is >
+			{
+				token += c; // this would be the last part of a token
+				complete_token = true;
+				parState = ParseStates::WHITE_SPACE; // then repeat again
+			}
+			break;
+		case ParseStates::OTHER_TOKEN:
+			if (c != BLANK && c != TAB)
+			{
+				token += c;
+			}
+			else
+			{
+				//token += c;
+				complete_token = true;
+				parState = ParseStates::WHITE_SPACE; // repeat
+			}
+			break;
+		default:
+			break;
+		}
 
 		// DO NOT CHANGE BELOW THIS LINE
 		if (complete_token) {

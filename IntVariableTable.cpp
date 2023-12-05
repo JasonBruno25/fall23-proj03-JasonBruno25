@@ -37,7 +37,19 @@ int IntVariableTable::numVariables() const
 
 int IntVariableTable::lookupVariable(const std::string& token) const
 {
-	// TODO
+	// needs to iterate through the integer variable table
+
+	for (int i = 0; i < num_int_variables; i++)
+	{
+		if (int_variable_table[i].name == token)
+		{
+			return i;
+		}
+	}
+
+	// else
+	return -1;
+
 }
 
 
@@ -50,7 +62,31 @@ int IntVariableTable::lookupVariable(const std::string& token) const
 
 int IntVariableTable::defineVariable(const std::string& token1, const std::string& token2)
 {
-	// TODO
+	// add the integer variable name and initial value string to the table
+	// check if it is or it isn't already in the table
+	// generate a message if there is no available entry in the integer variable table and return -1
+
+	int tokenValue = lookupVariable(token1); // calls the lookupVariable to check if the member function is there
+	//  no double entry
+	if (tokenValue != -1) 
+	{
+		std::cout << "The variable '" << token1 << "' is already stored in the integer variable table." << std::endl;
+		return tokenValue;
+	}
+
+
+	if (num_int_variables >= MAX_INT_VARIABLES) 
+	{
+		std::cout << "No available entry in the integer variable table." << std::endl;
+		return -1;
+	}
+
+	// now add the value to the table
+	int_variable_table[num_int_variables].name = token1;
+	int_variable_table[num_int_variables].value = std::stoi(token2);
+	num_int_variables++;
+
+	return (num_int_variables - 1); // should return the last index after it is added into the the variable table
 }
 
 

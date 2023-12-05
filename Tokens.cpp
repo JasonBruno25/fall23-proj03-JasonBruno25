@@ -3,7 +3,7 @@
 #include <cctype>
 
 
-
+using namespace std;
 
 
 // Returns whether the string token argument represents an identifier such as a variable name.
@@ -13,7 +13,24 @@
 
 bool isIdentifier(const std::string& token)
 {
-	// TODO
+	// such as a variable name
+	// checks it is not empty
+	// check if it begins with an alphabetic character (isalpha)
+	// and does not end with a ':' char (back())
+	// and it is not an opcode (isOpcode())
+
+	if (isblank(token.front()) ||
+		!isalpha(token.front()) ||
+		token.back() == ':' ||
+		isOpcode(token)
+		)
+	{
+		return false; // if any of these is true, it should be false
+	}
+	else
+	{
+		return true;
+	}
 }
 
 
@@ -22,7 +39,34 @@ bool isIdentifier(const std::string& token)
 
 bool isIntConstant(const std::string& token)
 {
-	// TODO
+
+	// if it is integer
+	// non-empty 
+	// only digits (isdigit()
+
+	if ( isblank(token.front()) || 
+		   ( !isdigit(token[0]) && 
+			    token[0] != '+' && 
+			    token[0] != '-'
+			)
+	   ) 
+	{
+		return false; // if any of these is true it should be false
+	}
+
+	// now we need to make sure all values within the token
+	// are digits
+	for (size_t i = 1; i < token.length(); i++)
+	{
+		if (!isdigit(token[i]))
+		{
+			return false;
+		}
+	}
+
+	return true; // otherwise... make all conditins in which it would
+	// not fit
+
 }
 
 
@@ -32,7 +76,17 @@ bool isIntConstant(const std::string& token)
 
 bool isLabelDefinition(const std::string& token)
 {
-	// TODO
+	// labels are not empty
+	// begins with an alphabetic character
+	// has to end with :
+	if (isblank(token.front()) || !isalpha(token.front()) || token.back() == ':')
+	{
+		return false;
+	}
+
+	// no other error checkings is necessary
+
+	return true; // this could probably be a single line command
 }
 
 
@@ -43,7 +97,7 @@ bool isLabelDefinition(const std::string& token)
 
 bool isDroneCommand(const std::string& token)
 {
-	// TODO
+	return ( token.front() == '<' && token.back() == '>' && token.length() >= 2);
 }
 
 
