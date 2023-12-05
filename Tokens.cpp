@@ -79,7 +79,7 @@ bool isLabelDefinition(const std::string& token)
 	// labels are not empty
 	// begins with an alphabetic character
 	// has to end with :
-	if (isblank(token.front()) || !isalpha(token.front()) || token.back() == ':' || isOpcode(token))
+	if (isblank(token.front()) || !isalpha(token.front()) || token.back() != ':' || isOpcode(token))
 	{
 		return false;
 	}
